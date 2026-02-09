@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Location Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Phone Location Finder</h1>
+        <p>Masukkan nomor telepon untuk menemukan lokasi (simulasi saja - untuk tracking nyata, gunakan layanan resmi dengan izin).</p>
+        <input type="text" id="phoneNumber" placeholder="Masukkan nomor telepon (contoh: +1234567890)">
+        <button onclick="findLocation()">Find Location</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function findLocation() {
+            const phone = document.getElementById('phoneNumber').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!phone) {
+                resultDiv.innerHTML = '<p style="color: red;">Masukkan nomor telepon terlebih dahulu!</p>';
+                return;
+            }
+            
+            // Simulasi hasil (bukan tracking nyata)
+            resultDiv.innerHTML = `<p>Lokasi simulasi untuk ${phone}: Latitude 37.7749, Longitude -122.4194 (San Francisco, CA). <br><em>Catatan: Ini hanyalah simulasi. Untuk tracking nyata, gunakan API resmi seperti Google Maps dengan izin.</em></p>`;
+        }
+    </script>
+</body>
+</html>
